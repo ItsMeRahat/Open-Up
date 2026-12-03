@@ -226,6 +226,32 @@ html{scroll-snap-type:y mandatory}
 /* bigger, premium door labels */
 .door-label{font:italic 600 clamp(38px,11.5vw,66px)/1 'Cormorant Garamond',serif;letter-spacing:.2em;color:transparent;background:linear-gradient(180deg,#fff3c9 0%,#e9c97a 28%,#b78a3c 52%,#f5e4ad 76%,#c6a15b 100%);-webkit-background-clip:text;background-clip:text;text-shadow:none;filter:drop-shadow(0 3px 14px #c6a15b66) drop-shadow(0 1px 0 #3a1019);left:34%;padding:.25em .3em}
 .door-label.rt{left:66%}
+
+/* Mobile typography correction: preserve the original one-line headings and script phrase. */
+@media (max-width:650px){
+  #invitation h2{
+    font-size:clamp(25px,7.5vw,48px);
+    line-height:1.08;
+    letter-spacing:-.025em;
+    white-space:nowrap;
+  }
+  #invitation .bodycopy{
+    font-size:clamp(17px,4.9vw,21px);
+    line-height:1.5;
+    max-width:560px;
+  }
+  .closing .script{
+    font-size:clamp(27px,8.2vw,56px);
+    line-height:1.15;
+    letter-spacing:-.025em;
+    white-space:nowrap;
+  }
+  .closing p{
+    font-size:clamp(17px,4.9vw,21px);
+    line-height:1.5;
+  }
+}
+
 </style>
 </head>
 <body class="locked">
