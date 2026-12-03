@@ -244,31 +244,31 @@ html{scroll-snap-type:y proximity}
 }
 
 
-/* Single-screen mobile invitation: compact vertical rhythm without scaling or changing card width. */
+/* Single-screen mobile invitation: keep the full seal visible while preserving card proportions. */
 @media (max-width:700px) and (max-height:900px){
   .hero{min-height:100svh;padding:8px 12px;box-sizing:border-box}
-  .arch{padding:46px 13px 30px;box-sizing:border-box}
-  .bism{font-size:clamp(17px,4.1vw,21px);line-height:1.24;margin:5px auto 8px}
-  .small{font-size:12px;line-height:1.25;margin:3px 0;letter-spacing:.12em}
-  .names{font-size:clamp(36px,9vw,50px);line-height:1.02;margin:5px 0 3px;letter-spacing:-.045em}
-  .rule{margin:8px auto}
-  .intro{font-size:16px;line-height:1.28}
-  .intro .ln1{font-size:16px;line-height:1.25}
-  .date{font-size:clamp(24px,5.1vw,32px);line-height:1.08;margin:3px 0}
-  .hijri{font-size:17px;line-height:1.15}
-  .time{font-size:12px;margin:6px 0 0;line-height:1.2}
-  .venue strong{font-size:clamp(22px,4.8vw,28px);line-height:1.1}
-  .venue em{font-size:16px;line-height:1.15;margin:3px 0 10px}
-  .maps{padding:10px 20px;font-size:11px;line-height:1.2}
-  .foot{bottom:10px}
+  .arch{top:16px;padding:42px 13px 22px;box-sizing:border-box}
+  .bism{font-size:clamp(17px,4.1vw,21px);line-height:1.22;margin:3px auto 6px}
+  .small{font-size:12px;line-height:1.22;margin:2px 0;letter-spacing:.12em}
+  .names{font-size:clamp(36px,9vw,50px);line-height:1.02;margin:4px 0 2px;letter-spacing:-.045em}
+  .rule{margin:6px auto}
+  .intro{font-size:16px;line-height:1.24}
+  .intro .ln1{font-size:16px;line-height:1.22}
+  .date{font-size:clamp(24px,5.1vw,32px);line-height:1.06;margin:2px 0}
+  .hijri{font-size:17px;line-height:1.12}
+  .time{font-size:12px;margin:5px 0 0;line-height:1.15}
+  .venue strong{font-size:clamp(22px,4.8vw,28px);line-height:1.08}
+  .venue em{font-size:16px;line-height:1.12;margin:2px 0 7px}
+  .maps{padding:9px 20px;font-size:11px;line-height:1.15}
+  .foot{bottom:8px}
 }
 @media (max-width:390px) and (max-height:780px){
-  .arch{padding-top:42px;padding-bottom:26px}
+  .arch{padding-top:40px;padding-bottom:18px}
   .bism{font-size:17px}
   .intro,.intro .ln1{font-size:15px}
   .venue strong{font-size:22px}
   .venue em{font-size:15px}
-  .maps{padding:9px 16px}
+  .maps{padding:8px 16px}
 }
 
 </style>
