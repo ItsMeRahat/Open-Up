@@ -228,6 +228,18 @@ html{scroll-snap-type:y mandatory}
 .door-label.rt{left:66%}
 
 
+
+/* Mobile responsive typography: keep all invitation text inside its original panels. */
+@media (max-width:700px){
+  .names{font-size:clamp(48px,10vw,70px);letter-spacing:-.035em}
+  .intro{font-size:18px;line-height:1.42;max-width:100%;text-wrap:pretty}
+  .date{font-size:clamp(27px,5.2vw,36px)}
+  h2{font-size:clamp(30px,5.8vw,40px);line-height:1.12;white-space:nowrap;letter-spacing:-.025em}
+  .bodycopy{font-size:18px;line-height:1.48}
+  .closing .script{font-size:clamp(34px,7vw,48px);line-height:1.12;white-space:nowrap;letter-spacing:-.035em}
+  .closing p{font-size:18px;line-height:1.48}
+}
+
 </style>
 </head>
 <body class="locked">
@@ -493,16 +505,6 @@ document.getElementById('sealBtn').addEventListener('click',()=>{
 </script>
 <script>
 
-/* Reference-matched typography for phone widths: prevent horizontal overflow and unwanted wraps. */
-@media (max-width:700px){
-  .names{font-size:clamp(48px,12vw,84px);letter-spacing:-.025em}
-  .intro{font-size:19px;line-height:1.42;max-width:100%;text-wrap:pretty}
-  .date{font-size:clamp(27px,5.4vw,36px)}
-  h2{font-size:clamp(32px,6.4vw,45px);line-height:1.12;white-space:nowrap;letter-spacing:-.02em}
-  .bodycopy{font-size:19px;line-height:1.5}
-  .closing .script{font-size:clamp(38px,8vw,55px);line-height:1.12;white-space:nowrap;letter-spacing:-.025em}
-  .closing p{font-size:19px;line-height:1.5}
-}
 
 /* keep page 1 inside one phone screen */
 (function(){
