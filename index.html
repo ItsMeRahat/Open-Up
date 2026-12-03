@@ -212,8 +212,15 @@ body:before{display:none}
 #gate.open .gate-core{opacity:0;transform:scale(1.08)}
 
 /* Natural-height hero: never crop the seal or compress the invitation card. */
-html{scroll-snap-type:y proximity}
-.hero,main,.closing{scroll-snap-align:start}
+html{
+ scroll-snap-type:y mandatory;
+ scroll-behavior:smooth;
+ scroll-padding-top:0;
+}
+.hero,#invitation,.closing{
+ scroll-snap-align:start;
+ scroll-snap-stop:always;
+}
 .hero{height:auto;min-height:100svh;padding:52px 16px 40px}
 .arch{position:relative;left:auto;top:auto;transform:none;transform-origin:center}
 @media(max-width:520px){
