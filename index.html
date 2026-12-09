@@ -933,6 +933,7 @@ document.getElementById('sealBtn').addEventListener('click',()=>{
  },{passive:false});
 })();
 /* premium layer */
+(function(){
  const pb=document.createElement('div');pb.className='progress';document.body.appendChild(pb);
  let tk=false;
  addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const h=document.documentElement.scrollHeight-innerHeight;pb.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';tk=false})},{passive:true});
