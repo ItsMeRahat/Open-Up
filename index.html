@@ -535,6 +535,67 @@ body{overscroll-behavior-y:contain}
   html{scroll-behavior:auto}
 }
 
+
+/* Premium animated double-door opening: smooth outward hinge motion. */
+#gate{
+  perspective:1800px;
+  perspective-origin:50% 50%;
+  transform-style:preserve-3d;
+  isolation:isolate;
+}
+#gate .door{
+  top:0;
+  bottom:0;
+  width:50%;
+  max-width:50%;
+  transform-style:preserve-3d;
+  -webkit-transform-style:preserve-3d;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  will-change:transform;
+  transition:
+    transform 1.95s cubic-bezier(.76,0,.18,1),
+    filter 1.95s cubic-bezier(.76,0,.18,1);
+}
+#gate .door.l{
+  left:0;
+  right:auto;
+  transform-origin:left center;
+  transform:rotateY(0deg);
+  box-shadow:inset -18px 0 28px -24px #f2d58a;
+}
+#gate .door.r{
+  right:0;
+  left:auto;
+  transform-origin:right center;
+  transform:rotateY(0deg);
+  box-shadow:inset 18px 0 28px -24px #f2d58a;
+}
+#gate.open .door.l{
+  transform:rotateY(-108deg);
+  filter:brightness(.78);
+}
+#gate.open .door.r{
+  transform:rotateY(108deg);
+  filter:brightness(.78);
+}
+#gate .gate-core{
+  transition:opacity .75s ease,transform 1.15s cubic-bezier(.2,.75,.2,1);
+  will-change:opacity,transform;
+}
+#gate.open .gate-core{
+  opacity:0;
+  transform:scale(1.12);
+  pointer-events:none;
+}
+@media(max-width:700px){
+  #gate{perspective:1400px}
+  #gate .door{transition-duration:1.8s}
+}
+@media(prefers-reduced-motion:reduce){
+  #gate .door,#gate .gate-core{transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body class="locked">
@@ -820,7 +881,7 @@ document.getElementById('sealBtn').addEventListener('click',()=>{
   gate.classList.add('gone');
   document.body.classList.remove('locked');
   document.getElementById('musicBtn').focus({preventScroll:true});
- },1350);
+ },2050);
  try{startMusic()}catch(error){console.warn('Background music unavailable:',error)}
 });
 
