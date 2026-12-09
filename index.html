@@ -598,23 +598,6 @@ body{overscroll-behavior-y:contain}
 }
 
 
-/* Desktop-site mode on physically narrow phones: size the card to the device,
-   not the browser's forced wide layout viewport. Real desktop screens are untouched. */
-@media (max-device-width:700px) and (orientation:portrait){
-  .hero{
-    width:100%;
-    min-height:0;
-    height:auto;
-    padding:24px 18px 34px;
-    align-items:flex-start;
-  }
-  .arch{
-    --w:min(900px,calc(100vw - 48px));
-    width:var(--w);
-    max-width:none;
-    margin:0 auto;
-  }
-}
 </style>
 </head>
 <body class="locked">
