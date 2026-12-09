@@ -885,30 +885,54 @@ document.getElementById('sealBtn').addEventListener('click',()=>{
  try{startMusic()}catch(error){console.warn('Background music unavailable:',error)}
 });
 
-/* Direct one-gesture navigation between the two main pages.
-   Native touch scrolling remains in control; CSS scroll-snap handles mobile swipes. */
+/* Reliable one-swipe navigation between the invitation cover and details page. */
 (function(){
- const pageOne=document.querySelector('.hero');
- const pageTwo=document.querySelector('main');
- if(pageOne&&pageTwo){
-  let wheelLocked=false;
-  addEventListener('wheel',e=>{
-   if(wheelLocked||Math.abs(e.deltaY)<18)return;
-   const y=scrollY,top=pageTwo.offsetTop;
-   const onPageOne=y<top-24;
-   const atPageTwoTop=Math.abs(y-top)<32;
-   let target=null;
-   if(onPageOne&&e.deltaY>0)target=pageTwo;
-   else if(atPageTwoTop&&e.deltaY<0)target=pageOne;
-   if(target){
-    e.preventDefault();
-    wheelLocked=true;
-    target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-    setTimeout(()=>wheelLocked=false,750);
-   }
-  },{passive:false});
- }
- /* premium layer */
+ const first=document.querySelector('.hero');
+ const second=document.querySelector('main');
+ if(!first||!second)return;
+ const go=(target)=>{
+  target.scrollIntoView({
+   behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',
+   block:'start'
+  });
+ };
+ let busy=false;
+ const navigate=(direction)=>{
+  if(busy)return;
+  const firstTop=first.getBoundingClientRect().top+scrollY;
+  const secondTop=second.getBoundingClientRect().top+scrollY;
+  const y=scrollY+Math.min(80,innerHeight*.12);
+  if(direction>0&&y<secondTop-24){
+   busy=true;go(second);setTimeout(()=>busy=false,900);
+  }else if(direction<0&&y>=secondTop-24&&y<secondTop+Math.min(160,innerHeight*.25)){
+   busy=true;go(first);setTimeout(()=>busy=false,900);
+  }
+ };
+ let touchY=null,touchX=null;
+ addEventListener('touchstart',e=>{
+  if(e.touches.length!==1)return;
+  touchY=e.touches[0].clientY;touchX=e.touches[0].clientX;
+ },{passive:true});
+ addEventListener('touchend',e=>{
+  if(touchY===null||!e.changedTouches.length)return;
+  const dy=touchY-e.changedTouches[0].clientY;
+  const dx=touchX-e.changedTouches[0].clientX;
+  if(Math.abs(dy)>55&&Math.abs(dy)>Math.abs(dx)*1.2)navigate(dy>0?1:-1);
+  touchY=null;touchX=null;
+ },{passive:true});
+ let wheelBusy=false;
+ addEventListener('wheel',e=>{
+  if(wheelBusy||Math.abs(e.deltaY)<18)return;
+  const secondTop=second.getBoundingClientRect().top+scrollY;
+  const y=scrollY+Math.min(80,innerHeight*.12);
+  const target=e.deltaY>0&&y<secondTop-24?second:
+               e.deltaY<0&&y>=secondTop-24&&y<secondTop+Math.min(160,innerHeight*.25)?first:null;
+  if(!target)return;
+  e.preventDefault();wheelBusy=true;go(target);
+  setTimeout(()=>wheelBusy=false,900);
+ },{passive:false});
+})();
+/* premium layer */
  const pb=document.createElement('div');pb.className='progress';document.body.appendChild(pb);
  let tk=false;
  addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const h=document.documentElement.scrollHeight-innerHeight;pb.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';tk=false})},{passive:true});
