@@ -518,6 +518,23 @@ html{scroll-snap-type:y proximity;scroll-behavior:smooth}
   #gate .door{transition-duration:.01ms}
 }
 
+
+/* Two-page navigation: one vertical scroll snaps cleanly between invitation and details. */
+html{
+  scroll-snap-type:y mandatory;
+  scroll-behavior:smooth;
+  scroll-padding-top:0;
+}
+body{overscroll-behavior-y:contain}
+.hero,main{
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+}
+#invitation,.closing{scroll-snap-align:none;scroll-snap-stop:normal}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+
 </style>
 </head>
 <body class="locked">
@@ -807,8 +824,30 @@ document.getElementById('sealBtn').addEventListener('click',()=>{
  try{startMusic()}catch(error){console.warn('Background music unavailable:',error)}
 });
 
-/* premium layer */
+/* Direct one-gesture navigation between the two main pages.
+   Native touch scrolling remains in control; CSS scroll-snap handles mobile swipes. */
 (function(){
+ const pageOne=document.querySelector('.hero');
+ const pageTwo=document.querySelector('main');
+ if(pageOne&&pageTwo){
+  let wheelLocked=false;
+  addEventListener('wheel',e=>{
+   if(wheelLocked||Math.abs(e.deltaY)<18)return;
+   const y=scrollY,top=pageTwo.offsetTop;
+   const onPageOne=y<top-24;
+   const atPageTwoTop=Math.abs(y-top)<32;
+   let target=null;
+   if(onPageOne&&e.deltaY>0)target=pageTwo;
+   else if(atPageTwoTop&&e.deltaY<0)target=pageOne;
+   if(target){
+    e.preventDefault();
+    wheelLocked=true;
+    target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+    setTimeout(()=>wheelLocked=false,750);
+   }
+  },{passive:false});
+ }
+ /* premium layer */
  const pb=document.createElement('div');pb.className='progress';document.body.appendChild(pb);
  let tk=false;
  addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const h=document.documentElement.scrollHeight-innerHeight;pb.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';tk=false})},{passive:true});
